@@ -35,7 +35,19 @@ function plantRow(plant) {
   </tr>`;
 }
 
+function careRounds(items) {
+  const rooms = new Map();
+  for (const plant of items) {
+    if (plant.health !== "Needs attention") continue;
+    if (!rooms.has(plant.location)) rooms.set(plant.location, []);
+    rooms.get(plant.location).push(plant.name);
+  }
+  return Array.from(rooms, ([room, names]) => room + ": " + names.join(", ")).join(" | ")
+    || "No plants flagged for attention.";
+}
+
 function renderDashboard(items, documentRef) {
+  documentRef.querySelector("#rounds").textContent = careRounds(items);
   const summary = calculateSummary(items);
   documentRef.querySelector("#plant-count").textContent = summary.plantCount;
   documentRef.querySelector("#average-moisture").textContent = `${summary.averageMoisture}%`;
@@ -49,5 +61,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { plants, calculateSummary, escapeHtml, plantRow };
+  module.exports = { plants, calculateSummary, escapeHtml, plantRow, careRounds };
 }

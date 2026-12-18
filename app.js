@@ -40,8 +40,10 @@ function renderDashboard(items, documentRef) {
   documentRef.querySelector("#plant-count").textContent = summary.plantCount;
   documentRef.querySelector("#average-moisture").textContent = `${summary.averageMoisture}%`;
   documentRef.querySelector("#attention-count").textContent = summary.attentionCount;
-  documentRef.querySelector("#result-count").textContent = `${items.length} plants`;
-  documentRef.querySelector("#plant-rows").innerHTML = items.map(plantRow).join("");
+  documentRef.querySelector("#result-count").textContent = `${items.length} plant${items.length === 1 ? "" : "s"}`;
+  documentRef.querySelector("#plant-rows").innerHTML = items.length
+    ? items.map(plantRow).join("")
+    : '<tr><td colspan="5">No plants to display.</td></tr>';
 }
 
 if (typeof document !== "undefined") {
@@ -49,5 +51,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { plants, calculateSummary, escapeHtml, plantRow };
+  module.exports = { renderDashboard, plants, calculateSummary, escapeHtml, plantRow };
 }

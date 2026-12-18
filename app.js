@@ -27,7 +27,7 @@ function escapeHtml(value) {
 
 function plantRow(plant) {
   return `<tr>
-    <td class="plant-name">${escapeHtml(plant.name)}</td>
+    <th scope="row" class="plant-name">${escapeHtml(plant.name)}</th>
     <td>${escapeHtml(plant.type)}</td>
     <td>${escapeHtml(plant.location)}</td>
     <td>${plant.moisture}%</td>

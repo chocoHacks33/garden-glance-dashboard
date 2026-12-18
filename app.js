@@ -26,11 +26,15 @@ function escapeHtml(value) {
 }
 
 function plantRow(plant) {
+  const value = plant.moisture;
+  const moisture = Number.isFinite(value) && value >= 0 && value <= 100
+    ? value + "%"
+    : "Unavailable";
   return `<tr>
     <td class="plant-name">${escapeHtml(plant.name)}</td>
     <td>${escapeHtml(plant.type)}</td>
     <td>${escapeHtml(plant.location)}</td>
-    <td>${plant.moisture}%</td>
+    <td>${moisture}</td>
     <td><span class="health-badge" data-health="${escapeHtml(plant.health)}">${escapeHtml(plant.health)}</span></td>
   </tr>`;
 }

@@ -35,8 +35,16 @@ function plantRow(plant) {
   </tr>`;
 }
 
+function careFrequency(items) {
+  const scheduled = items.filter(p => p.wateringIntervalDays > 0);
+  if (!scheduled.length) return 'No schedules';
+  const weekly = scheduled.reduce((sum, p) => sum + 7 / p.wateringIntervalDays, 0);
+  return 'Estimated waterings per week: ' + weekly.toFixed(1);
+}
+
 function renderDashboard(items, documentRef) {
   const summary = calculateSummary(items);
+  documentRef.querySelector("#care-frequency").textContent = careFrequency(items);
   documentRef.querySelector("#plant-count").textContent = summary.plantCount;
   documentRef.querySelector("#average-moisture").textContent = `${summary.averageMoisture}%`;
   documentRef.querySelector("#attention-count").textContent = summary.attentionCount;
@@ -49,5 +57,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { plants, calculateSummary, escapeHtml, plantRow };
+  module.exports = { careFrequency, plants, calculateSummary, escapeHtml, plantRow };
 }

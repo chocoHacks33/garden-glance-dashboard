@@ -35,8 +35,15 @@ function plantRow(plant) {
   </tr>`;
 }
 
+function thrivingShare(items) {
+  if (!items.length) return 'No health data';
+  const thriving = items.filter(p => p.health === 'Thriving').length;
+  return Math.round(100 * thriving / items.length) + '% thriving';
+}
+
 function renderDashboard(items, documentRef) {
   const summary = calculateSummary(items);
+  documentRef.querySelector("#thriving-share").textContent = thrivingShare(items);
   documentRef.querySelector("#plant-count").textContent = summary.plantCount;
   documentRef.querySelector("#average-moisture").textContent = `${summary.averageMoisture}%`;
   documentRef.querySelector("#attention-count").textContent = summary.attentionCount;
@@ -49,5 +56,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { plants, calculateSummary, escapeHtml, plantRow };
+  module.exports = { thrivingShare, plants, calculateSummary, escapeHtml, plantRow };
 }

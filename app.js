@@ -35,8 +35,16 @@ function plantRow(plant) {
   </tr>`;
 }
 
+function driestPlant(items) {
+  if (!items.length) return 'No readings';
+  const low = Math.min(...items.map(p => p.moisture));
+  const names = items.filter(p => p.moisture === low).map(p => p.name);
+  return 'Lowest at ' + low + '%: ' + names.join(', ');
+}
+
 function renderDashboard(items, documentRef) {
   const summary = calculateSummary(items);
+  documentRef.querySelector("#driest-plant").textContent = driestPlant(items);
   documentRef.querySelector("#plant-count").textContent = summary.plantCount;
   documentRef.querySelector("#average-moisture").textContent = `${summary.averageMoisture}%`;
   documentRef.querySelector("#attention-count").textContent = summary.attentionCount;
@@ -49,5 +57,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { plants, calculateSummary, escapeHtml, plantRow };
+  module.exports = { driestPlant, plants, calculateSummary, escapeHtml, plantRow };
 }

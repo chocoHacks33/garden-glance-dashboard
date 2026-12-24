@@ -35,8 +35,17 @@ function plantRow(plant) {
   </tr>`;
 }
 
+function roomDistribution(items) {
+  const rooms = new Map();
+  for (const { location } of items) {
+    rooms.set(location, (rooms.get(location) || 0) + 1);
+  }
+  return [...rooms].map(([room, n]) => room + ': ' + n).join(' · ') || 'No locations';
+}
+
 function renderDashboard(items, documentRef) {
   const summary = calculateSummary(items);
+  documentRef.querySelector("#room-distribution").textContent = roomDistribution(items);
   documentRef.querySelector("#plant-count").textContent = summary.plantCount;
   documentRef.querySelector("#average-moisture").textContent = `${summary.averageMoisture}%`;
   documentRef.querySelector("#attention-count").textContent = summary.attentionCount;
@@ -49,5 +58,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { plants, calculateSummary, escapeHtml, plantRow };
+  module.exports = { roomDistribution, plants, calculateSummary, escapeHtml, plantRow };
 }

@@ -35,8 +35,16 @@ function plantRow(plant) {
   </tr>`;
 }
 
+function wateringHistory(items) {
+  const dated = items.filter(p => p.lastWatered);
+  if (!dated.length) return 'No watering history';
+  const oldest = dated.reduce((a, b) => a.lastWatered <= b.lastWatered ? a : b);
+  return 'Oldest watering: ' + oldest.name + ' on ' + oldest.lastWatered;
+}
+
 function renderDashboard(items, documentRef) {
   const summary = calculateSummary(items);
+  documentRef.querySelector("#watering-history").textContent = wateringHistory(items);
   documentRef.querySelector("#plant-count").textContent = summary.plantCount;
   documentRef.querySelector("#average-moisture").textContent = `${summary.averageMoisture}%`;
   documentRef.querySelector("#attention-count").textContent = summary.attentionCount;
@@ -49,5 +57,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { plants, calculateSummary, escapeHtml, plantRow };
+  module.exports = { wateringHistory, plants, calculateSummary, escapeHtml, plantRow };
 }
